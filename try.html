@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סקיצה: יצירת תקציב (אינטראקטיבי)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+        }
+        .disabled-button {
+            background-color: #d1d5db; /* gray-300 */
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .enabled-button {
+            background-color: #22c55e; /* green-500 */
+            cursor: pointer;
+        }
+        .enabled-button:hover {
+            background-color: #16a34a; /* green-600 */
+        }
+        /* Ensure input numbers are not shown with arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+          -webkit-appearance: none; 
+          margin: 0; 
+        }
+        input[type=number] {
+          -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="max-w-md mx-auto bg-white min-h-screen flex flex-col">
+        <!-- Main Content -->
+        <main class="flex-grow p-6 space-y-6">
+            <!-- Header -->
+            <header class="text-center">
+                <h1 class="text-2xl font-bold text-gray-800">בואו נבנה את התקציב לטיול בתאילנד</h1>
+            </header>
+
+            <!-- Total Budget and Chart Section -->
+            <div class="space-y-4">
+                <!-- Total Budget Input -->
+                <div class="px-4">
+                    <label for="total-budget" class="block text-sm font-medium text-gray-700 text-center mb-2">מה התקציב הכולל שלכם?</label>
+                    <div class="relative">
+                        <input type="number" id="total-budget" value="10000" class="w-full p-3 border border-gray-300 rounded-lg text-center text-lg font-bold shadow-sm focus:ring-green-500 focus:border-green-500">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">₪</span>
+                    </div>
+                </div>
+
+                <!-- Donut Chart Placeholder -->
+                <div class="relative w-48 h-48 mx-auto flex items-center justify-center">
+                    <svg class="w-full h-full" viewBox="0 0 36 36" transform="rotate(-90)">
+                        <!-- Background Circle -->
+                        <circle class="text-gray-200"
+                            cx="18" cy="18" r="15.9155"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3.5" />
+                        <!-- Foreground Circle (Allocated part) -->
+                        <circle id="progress-ring" class="text-blue-500 transition-all duration-500"
+                            cx="18" cy="18" r="15.9155"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3.5"
+                            stroke-dasharray="0, 100"
+                            stroke-linecap="round" />
+                    </svg>
+                    <div id="remaining-text" class="absolute text-center">
+                        <span class="block text-sm text-gray-500">נותר לחלוקה</span>
+                        <span class="block text-2xl font-bold text-gray-800">4,000 ₪</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="space-y-3">
+                <h2 class="text-lg font-semibold text-gray-700 px-2">חלקו את התקציב לקטגוריות</h2>
+                
+                <!-- Category Item -->
+                <div class="flex items-center space-x-3 space-x-reverse bg-gray-100 p-3 rounded-lg">
+                    <div class="text-2xl">🏨</div>
+                    <div class="flex-grow font-semibold text-gray-800">לינה</div>
+                    <div class="relative">
+                        <input type="number" placeholder="0" value="3500" class="category-input w-28 p-2 border border-gray-300 rounded-md text-left shadow-sm">
+                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500">₪</span>
+                    </div>
+                </div>
+                
+                <!-- Category Item -->
+                <div class="flex items-center space-x-3 space-x-reverse bg-gray-100 p-3 rounded-lg">
+                    <div class="text-2xl">🍔</div>
+                    <div class="flex-grow font-semibold text-gray-800">אוכל</div>
+                    <div class="relative">
+                        <input type="number" placeholder="0" value="1500" class="category-input w-28 p-2 border border-gray-300 rounded-md text-left shadow-sm">
+                         <span class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500">₪</span>
+                    </div>
+                </div>
+
+                <!-- Category Item -->
+                <div class="flex items-center space-x-3 space-x-reverse bg-gray-100 p-3 rounded-lg">
+                    <div class="text-2xl">✈️</div>
+                    <div class="flex-grow font-semibold text-gray-800">תחבורה</div>
+                     <div class="relative">
+                        <input type="number" placeholder="0" value="1000" class="category-input w-28 p-2 border border-gray-300 rounded-md text-left shadow-sm">
+                         <span class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500">₪</span>
+                    </div>
+                </div>
+
+                <!-- Add Category Button -->
+                <button class="w-full flex items-center justify-center p-3 border-2 border-dashed border-gray-300 rounded-lg text-gray-500 hover:bg-gray-100 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                    <span>הוסף קטגוריה</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Sticky Footer with Action Button -->
+        <footer class="sticky bottom-0 bg-white p-4 border-t border-gray-200">
+            <button id="save-button" class="w-full p-4 rounded-lg text-white font-bold text-lg transition-colors duration-300 disabled-button">
+                שמירה והתחלה
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        // Get all the elements we need to work with
+        const totalBudgetInput = document.getElementById('total-budget');
+        const categoryInputs = document.querySelectorAll('.category-input');
+        const progressRing = document.getElementById('progress-ring');
+        const remainingTextContainer = document.getElementById('remaining-text');
+        const saveButton = document.getElementById('save-button');
+        
+        // The circumference of the SVG circle
+        const circumference = 2 * Math.PI * 15.9155; // ~100
+
+        function updateBudgetState() {
+            // 1. Get the total budget value, default to 0 if empty
+            const totalBudget = parseFloat(totalBudgetInput.value) || 0;
+
+            // 2. Calculate the sum of all allocated category amounts
+            let allocatedAmount = 0;
+            categoryInputs.forEach(input => {
+                allocatedAmount += parseFloat(input.value) || 0;
+            });
+
+            // 3. Calculate the remaining amount
+            const remainingAmount = totalBudget - allocatedAmount;
+            
+            // 4. Calculate the percentage of the budget that has been allocated
+            // Ensure we don't divide by zero and cap the percentage at 100
+            let allocatedPercent = 0;
+            if (totalBudget > 0) {
+                allocatedPercent = Math.min((allocatedAmount / totalBudget) * 100, 100);
+            }
+
+            // 5. Update the donut chart
+            const offset = circumference - (allocatedPercent / 100) * circumference;
+            progressRing.style.strokeDasharray = `${circumference} ${circumference}`;
+            progressRing.style.strokeDashoffset = offset;
+            
+            // Change color to red if over budget
+            if (allocatedAmount > totalBudget) {
+                progressRing.classList.remove('text-blue-500');
+                progressRing.classList.add('text-red-500');
+            } else {
+                progressRing.classList.remove('text-red-500');
+                progressRing.classList.add('text-blue-500');
+            }
+
+            // 6. Update the text in the center of the chart
+            remainingTextContainer.innerHTML = `
+                <span class="block text-sm text-gray-500">${remainingAmount >= 0 ? 'נותר לחלוקה' : 'בחריגה'}</span>
+                <span class="block text-2xl font-bold ${remainingAmount < 0 ? 'text-red-500' : 'text-gray-800'}">
+                    ${Math.abs(remainingAmount).toLocaleString()} ₪
+                </span>
+            `;
+
+            // 7. Enable or disable the save button
+            if (remainingAmount === 0 && totalBudget > 0) {
+                saveButton.classList.remove('disabled-button');
+                saveButton.classList.add('enabled-button');
+                saveButton.disabled = false;
+            } else {
+                saveButton.classList.remove('enabled-button');
+                saveButton.classList.add('disabled-button');
+                saveButton.disabled = true;
+            }
+        }
+
+        // Add event listeners to all inputs to update the state on any change
+        totalBudgetInput.addEventListener('input', updateBudgetState);
+        categoryInputs.forEach(input => {
+            input.addEventListener('input', updateBudgetState);
+        });
+
+        // Run the function once on page load to set the initial state
+        document.addEventListener('DOMContentLoaded', updateBudgetState);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+    "camera_id": "cam-41",
+    "snapshot_path": "s3://mobility-monitor-snapshots/cam-41/snap-829477.jpg",
+    "timestamp": "2025-05-16T14:23:41Z",
+    "plate": "123-45-678",
+    "color": "blue",
+    "location": {
+        "lat": 32.168,
+        "lon": 34.793
+    }
+}

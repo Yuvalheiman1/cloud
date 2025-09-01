@@ -1,0 +1,7 @@
+{
+  "alert_id": {"S": "alert-5"},
+  "type": {"S": "plate"},
+  "criteria": {"S": "plate=123-45-678"},
+  "expires_at": {"N": "1766036400"},
+  "target": {"S": "email"}
+}

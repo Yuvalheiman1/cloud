@@ -1,0 +1,56 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+
+# System
+.DS_Store
+Thumbs.db
+
+# Logs & debug
+*.log
+logs/
+
+# Local environment / secrets
+.env
+*.env
+.env.*
+
+# Pytest / coverage
+.pytest_cache/
+.coverage*
+htmlcov/
+
+# MyPy / Type checking
+.mypy_cache/
+.dmypy.json
+
+# Zip artifacts (keep test fixture zips)
+*.zip
+!tests/*.zip
+
+# Generated test data
+/generated_events/
+
+# Node / Frontend (in case you add tooling later)
+node_modules/
+
+# Temporary
+.tmp/
+*.tmp
